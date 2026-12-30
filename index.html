@@ -35,6 +35,7 @@
   .detail { display:none; margin-top:10px; font-size: 12.5px; color: var(--text); line-height:1.5; border-top:1px dashed var(--border); padding-top:10px; }
   .row.open .detail { display:block; }
   .link { color:#6B9BF2; font-size:12px; text-decoration:none; }
+  .dmeta { font-size: 11px; color: var(--faint); margin-top: 8px; }
   .premium { margin-top: 16px; background: linear-gradient(135deg, var(--navy1), var(--navy2)); border:1px solid var(--gold); border-radius: 16px; padding: 14px 16px; cursor:pointer; }
   .premium .t { font-weight:700; font-size:14px; }
   .premium .s { font-size: 11.5px; color:#C9D5EC; margin-top: 3px; }
@@ -79,7 +80,7 @@
     <div class="st">What is stubbed here</div>
     <ul>
       <li>The instant-alerts card only shows a message on this page. In the app it opens Premium, and the alert itself is the push that ships behind the flag.</li>
-      <li>Tapping a notice expands it to the summary and a link to the original. There are no per-notice detail screens in the app yet.</li>
+      <li>Tapping a notice expands it to its source, its dates and a link to the original. The feed carries no body text for these notices, and there are no per-notice detail screens in the app yet.</li>
       <li>Only "Your post" is built. The other four tabs are the existing Discover and are not part of this preview.</li>
       <li>The post is fixed to Kharidar and Nayab Subba. In the app it comes from the learner's profile.</li>
       <li>Application deadlines are recorded on 11 of these 41 notices, so "Closes soon" (within 30 days) holds 1 notice. "Official only" hides nothing in this tab, because every notice matched to a post comes from PSC or a province PSC.</li>
@@ -140,7 +141,15 @@ function render() {
     const d = daysTo(i.date);
     const pill = d !== null && d >= 0 ? `<span class="pill ${d <= 30 ? 'soon' : 'later'}">${d === 0 ? 'today' : d + ' days'}</span>` : '';
     const open = state.open === i.id ? ' open' : '';
-    const summary = i.summary ? `<div class="detail">${i.summary}${i.url ? `<div style="margin-top:8px"><a class="link" href="${i.url}" target="_blank" rel="noopener">Open the notice</a></div>` : ''}</div>` : '';
+    const summary = (() => {
+      const body = i.summary || 'The feed carries no summary for this notice, only its title. The full text is on the original site.';
+      const bits = [i.source, i.type];
+      if (i.levels && i.levels.length) bits.push('level ' + i.levels.join('/'));
+      if (i.published) bits.push('published ' + new Date(i.published.slice(0, 10) + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
+      if (i.date) bits.push('application date ' + i.date);
+      const link = i.url ? `<div style="margin-top:8px"><a class="link" href="${i.url}" target="_blank" rel="noopener">Open the original notice</a></div>` : '';
+      return `<div class="detail">${body}<div class="dmeta">${bits.join(' · ')}</div>${link}</div>`;
+    })();
     return `<div class="row${open}" data-id="${i.id}">
       <div class="rowtop"><span class="kind">${i.type}</span>${pill}</div>
       <div class="title">${i.titleNe || i.title}</div>
