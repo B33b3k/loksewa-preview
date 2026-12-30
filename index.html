@@ -16,9 +16,9 @@
   h1 { font-size: 26px; margin: 6px 0 2px; letter-spacing:-0.4px; }
   .sub { color: var(--faint); font-size: 12px; margin-bottom: 14px; }
   .tabs { display:flex; background: var(--muted); border-radius: 11px; padding: 4px; margin-bottom: 10px; }
-  .tab { flex:1; text-align:center; padding: 8px 4px; font-size: 12px; font-weight:600; color: var(--faint); border-radius: 8px; cursor:pointer; }
+  .tab { flex:1; text-align:center; padding: 8px 4px; font-size: 12px; font-weight:600; color: var(--faint); border-radius: 8px; cursor:pointer; white-space: nowrap; }
   .tab.on { background: var(--surface); color: var(--ink); }
-  @media (max-width: 360px) { .tab { font-size: 11px; padding: 8px 2px; } .chips { gap: 6px; } .title { font-size: 14px; } }
+  @media (max-width: 360px) { .tab { font-size: 10px; padding: 8px 1px; } .chips { gap: 6px; } .title { font-size: 14px; } }
   .chips { display:flex; gap:8px; margin-bottom: 12px; flex-wrap: wrap; }
   .chip { border:1px solid var(--border); background: var(--muted); color: var(--text); border-radius: 14px; padding: 5px 12px; font-size: 12px; font-weight:600; cursor:pointer; }
   .chip.on { background: var(--primarySoft); border-color: var(--primary); color: var(--primaryText); }
